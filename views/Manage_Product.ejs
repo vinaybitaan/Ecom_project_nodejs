@@ -3,7 +3,7 @@
 
 
 
-<div class="container mt-5">
+<div class="container-fluid mt-5">
         <div class="row">
             <div class="col-sm-12 mt-2">
                      <h1 class="text-center bg-primary p-2 text-white">Manage Product's</h1>
@@ -21,8 +21,29 @@
            <th scope="col">Action</th>
     </tr>
   </thead>
-
-  <tbody>
+   <tbody>
+  <!-- forEach loop is used to render all items from table. -->
+   <!-- record is the array passed from the controller. forEach() loops through every product in that array, one at a time. -->
+<% record.forEach((item)=>{%>                           
+  <tr>
+    <td> <%=item.id%> </td>        
+           <!-- // terms that we use there- id,name,type... are used according to product table that is made in mysql database.  Displays a value, with HTML escaping -->
+    <td> <%=item.name%> </td>
+    <td> <%=item.type%> </td>
+    <td> <%=item.price%> </td>
+    <td> <%=item.no_stock%> </td>
+    <td> <%=item.discount%> </td>
+    <td><img src="product_photo/<%=item.photo%>" width="200" height="200" /> </td>
+    <td> <%=item.description%> </td>
+    <td>
+      <a href="/delete_product/<%=item.id%>" onclick="return confirm('Are You Sure?');" class="btn btn-danger">Delete</a>  
+       <!-- // href="/delete_product/<%= item.id %>": Suppose the current product has ID 5. EJS generates this link:  -->
+      <!-- <a href="/delete_product/5">Delete</a> -->
+      <a href="" class="btn btn-primary">Update</a>
+    </td>
+  </tr>
+<%}) %>
+ 
     
   </tbody>
 
